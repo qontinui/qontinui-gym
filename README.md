@@ -6,6 +6,9 @@
 
 Gymnasium environments for reinforcement learning with visual GUI automation.
 
+> **Where this fits.** Qontinui is a **software factory**: AI agents develop software autonomously and in parallel against a **digital twin of the software-development process**, built on a mathematical model of that process (observation space, transitions, effects, verification credibility — formalised in [`qontinui-research`](https://github.com/qontinui/qontinui-research)) and governed by served policy, gates and evidence. It *started* as model-based GUI automation ([Spinak 2025, *Model-Based GUI Automation*, SoSyM](https://link.springer.com/article/10.1007/s10270-025-01319-9)); that is its origin, not its focus, and [`qontinui`](https://github.com/qontinui/qontinui) is the only repo that still does GUI automation. `qontinui-gym` comes from that GUI-automation origin: it wraps GUI-automation workflows executed by `qontinui-runner` as a Gymnasium environment. It is a satellite research tool, not part of the factory's core; its recent history is CI and packaging maintenance only, so treat it as experimental.
+
+
 ## Overview
 
 qontinui-gym provides a standard [Gymnasium](https://gymnasium.farama.org/) interface for training RL agents on visual GUI automation tasks. It connects to [qontinui-runner](https://github.com/qontinui/qontinui-runner) to execute workflows and navigate application states through visual pattern matching.
