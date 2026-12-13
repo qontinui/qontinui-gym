@@ -28,19 +28,19 @@ Trivial changes (typo fixes, single-line documentation tweaks) do not require a 
 
 ## Code style
 
-This repository follows the conventions documented in `CLAUDE.md` (project root). Highlights:
+This repository follows these conventions:
 
 - Edit existing files in preference to creating new ones; keep changes scoped to the task.
 - No comments unless the *why* is non-obvious. Don't narrate what well-named code already says.
 - No backwards-compatibility shims unless explicitly requested.
-- For Python: Black + ruff. For TypeScript/JavaScript: project's Prettier + ESLint config. For Rust: `cargo fmt` + `cargo clippy`.
-- Run the test suite before opening a PR. CI will reject unformatted or lint-failing code.
+- Lint with `ruff check .`, type-check with `mypy src` (strict; `[tool.mypy] strict = true`) and test with `pytest`. Ruff and mypy are configured in `pyproject.toml`, and all three are Poetry dev dependencies, so run them through `poetry run` after `poetry install --with dev --all-extras`. No formatter is configured: nothing runs `ruff format` or any other formatter on this repository.
+- The `qontinui CI` workflow (`.github/workflows/qontinui-ci.yml`) runs on every pull request: its `test` job runs `poetry check --lock` and `poetry run pytest`, and its `lint` job runs `poetry run ruff check .` and `poetry run mypy src`. `pre-commit run --all-files` runs ruff (with `--fix`) and generic file checks, but not mypy or the tests.
 
 ## Submitting a change
 
 1. Fork the repository and create a feature branch.
 2. Make your change. Add tests where appropriate.
-3. Run the local checks (lint, format, tests) — the per-repo `README` documents the exact commands.
+3. Run the local checks (lint, type-check, tests) — the Code style section above names the commands.
 4. Open a pull request against `main`. Describe the *why* in the PR body, not the *what* — the diff already shows the *what*.
 5. Sign the CLA as [`CLA.md`](CLA.md) §7 describes, if you have not signed it already.
 6. A maintainer will review. Expect feedback; we keep the bar high because every change becomes part of the shipped product.
