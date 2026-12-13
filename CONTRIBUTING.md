@@ -34,7 +34,7 @@ This repository follows these conventions:
 - No comments unless the *why* is non-obvious. Don't narrate what well-named code already says.
 - No backwards-compatibility shims unless explicitly requested.
 - Lint with `ruff check .`, type-check with `mypy src` (strict; `[tool.mypy] strict = true`) and test with `pytest`. Ruff and mypy are configured in `pyproject.toml`, and all three are Poetry dev dependencies, so run them through `poetry run` after `poetry install --with dev --all-extras`. No formatter is configured: nothing runs `ruff format` or any other formatter on this repository.
-- The `qontinui CI` workflow (`.github/workflows/qontinui-ci.yml`) runs on every pull request: its `test` job runs `poetry check --lock` and `poetry run pytest`, and its `lint` job runs `poetry run ruff check .` and `poetry run mypy src`. `pre-commit run --all-files` runs ruff (with `--fix`) and generic file checks, but not mypy or the tests.
+- The `qontinui CI` workflow (`.github/workflows/qontinui-ci.yml`) runs on every pull request: its `test` job runs `poetry check --lock` and `poetry run pytest`, and its `lint` job runs `poetry run ruff check .` and `poetry run mypy src`. `poetry run pre-commit run --all-files` runs ruff (with `--fix`, pinned to the same version as the locked dev dependency) and generic file checks, but not mypy or the tests.
 
 ## Submitting a change
 
